@@ -1,0 +1,70 @@
+#include <iostream>
+using namespace std;
+class node{
+public: 
+     int data;
+     node* next;
+     node(int val){
+         data = val;
+         next = NULL;
+     }
+};
+void insertatbeg(node* &head,int val){
+    node* newnode = new node(val);
+    newnode->next = head;
+    head = newnode;
+    return;
+}
+void insertatend(node* &head,int val){
+    node* newnode = new node(val);
+    if(head==NULL){
+        head = newnode;
+        return;
+    }
+    node* temp = head;
+    while(temp->next != NULL){
+        temp= temp->next;
+    }
+    temp->next=newnode;
+    
+}
+void dltnode(node* &head,int val){
+    if(head == NULL) return;
+    if(head->data == val){
+        node*temp = head;
+        head = head->next;
+        delete temp;
+        return;
+    }
+    node* temp = head;
+    while( temp->next != NULL && temp->next->data != val){
+        temp = temp->next;
+    }
+    if(temp->next != NULL){
+        node* dltn = temp->next;
+        temp->next = temp->next->next;
+        delete dltn;
+        return;
+    }
+}
+void display(node* head){
+    node* temp = head;
+    while(temp != NULL){
+        cout<<temp->data<<"->";
+        temp = temp->next;
+    }
+}
+int main(){
+    node* head = NULL;
+    insertatbeg(head,90);
+    insertatbeg(head,80);
+    insertatbeg(head,70);
+    insertatend(head,10);
+    insertatend(head,20);
+    insertatend(head,30);
+    dltnode(head,90);
+    display(head);
+    
+}
+    
+
